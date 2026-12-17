@@ -1,0 +1,33 @@
+# =============================================================================
+# distant_scanner.pcf -- pin constraints for the UPduino v3.1 (iCE40 UP5K, SG48)
+# Format:  set_io <top-level port name> <FPGA package pin number>
+# The port names in distant_scanner.v are the UPduino GPIO names.
+# =============================================================================
+
+# ---- clock ----
+set_io gpio_20 20   # 12 MHz on-board oscillator (input to the PLL)
+
+# ---- HC-SR04 ultrasonic sensor ----
+set_io gpio_23 23   # TRIG (output)
+set_io gpio_25 25   # ECHO (input, through a voltage divider: sensor is 5 V, FPGA is 3.3 V)
+
+# ---- RC522 RFID reader (SPI) ----
+set_io gpio_26 26   # RST  (reader reset, active low)
+set_io gpio_27 27   # MISO (reader -> FPGA)
+set_io gpio_32 32   # MOSI (FPGA -> reader)
+set_io gpio_31 31   # SCK  (SPI clock)
+set_io gpio_37 37   # SS / SDA (chip select, active low)
+
+# ---- VGA (1 bit per colour channel) ----
+set_io gpio_2  2    # R
+set_io gpio_46 46   # G
+set_io gpio_47 47   # B
+set_io gpio_45 45   # HS (horizontal sync)
+set_io gpio_48 48   # VS (vertical sync)
+
+# ---- SG90 servo ----
+set_io gpio_34 34   # servo PWM signal
+
+# ---- push buttons (wired to GND, internal pull-up enabled) ----
+set_io gpio_43 43   # BTN_CLEAR: wipe the radar screen
+set_io gpio_36 36   # BTN_PAUSE: pause / resume the sweep
